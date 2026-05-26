@@ -1,0 +1,46 @@
+[gd_scene load_steps=2 format=3 uid="uid://b8stargatetitlescn1"]
+
+[ext_resource type="Script" path="res://ui/TitleScreen.gd" id="1_title"]
+
+[node name="TitleScreen" type="Control"]
+script = ExtResource("1_title")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 1)
+
+[node name="Content" type="RichTextLabel" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = 20.0
+offset_right = -40.0
+offset_bottom = -20.0
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+text = "[center][font_size=56][color=#ffff00]S[/color][color=#ff8800]T[/color][color=#ffff00]A[/color][color=#ffff00]R[/color][color=#ffff00]G[/color][color=#ff8800]A[/color][color=#ffff00]T[/color][color=#ff8800]E[/color][/font_size][/center]
+[center][color=#00ccff]Protect the humanoids from abduction by landers.
+If all are lost, you face the peril of [color=#ff0000]SPACE![/color][/color][/center]
+
+[center][color=#00ff00][font_size=22]CONTROLS[/font_size][/color][/center]
+[center][color=#00ccff][table=2]
+[cell][right][code]A[/code][/right][/cell][cell]  Move Up[/cell]
+[cell][right][code]Z[/code][/right][/cell][cell]  Move Down[/cell]
+[cell][right][code]Alt[/code] / [code]Shift[/code] / [code]X[/code][/right][/cell][cell]  Reverse[/cell]
+[cell][right][code].[/code][/right][/cell][cell]  Thrust[/cell]
+[cell][right][code]/[/code][/right][/cell][cell]  Fire[/cell]
+[cell][right][code]H[/code][/right][/cell][cell]  Hyperspace[/cell]
+[cell][right][code]S[/code][/right][/cell][cell]  Smart Bomb[/cell]
+[cell][right][code]Esc[/code] / [code]P[/code][/right][/cell][cell]  Pause[/cell]
+[cell][right][code]Q[/code][/right][/cell][cell]  Quit to title (while paused)[/cell]
+[cell][right][code]F[/code][/right][/cell][cell]  Fullscreen[/cell]
+[/table][/color][/center]
+[center][color=#ffff00][font_size=22]Press [code]Space[/code] to start[/font_size][/color][/center]"

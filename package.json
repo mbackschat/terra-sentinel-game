@@ -1,0 +1,11 @@
+{
+  "name": "terra-sentinel-game",
+  "private": true,
+  "description": "Web smoke-test harness for the Godot 4 Web export. See docs/web-build.md.",
+  "scripts": {
+    "smoke:web": "node tools/web/smoke.js"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^22.15.0"
+  }
+}

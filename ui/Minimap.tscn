@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://b8stargateminimapscn1"]
+
+[ext_resource type="Script" path="res://ui/Minimap.gd" id="1_minimap"]
+
+[node name="Minimap" type="Control"]
+script = ExtResource("1_minimap")
+offset_left = 160.0
+offset_top = 0.0
+offset_right = 800.0
+offset_bottom = 80.0
+mouse_filter = 2

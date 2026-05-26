@@ -1,0 +1,30 @@
+# Godot
+.godot/
+.import/
+export.cfg
+
+# GdUnit4 test reports
+reports/
+
+# Web build output
+build/
+
+# Node (puppeteer-core for the web smoke harness)
+node_modules/
+
+# Imported translations (automatically generated from CSV files)
+*.translation
+
+# Mono-specific ignores
+.mono/
+data_*/
+
+# macOS
+.DS_Store
+
+# Editor backups
+*.tmp
+*~
+
+# Local agent / IDE settings
+.claude/

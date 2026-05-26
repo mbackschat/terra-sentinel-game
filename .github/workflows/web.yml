@@ -1,0 +1,94 @@
+# Build the Web export and deploy it to GitHub Pages.
+#
+# Three jobs:
+#   test    — runs the gdUnit4 suite (gates deploy)
+#   build   — exports the Web Single-threaded build and uploads as a Pages artifact
+#   deploy  — publishes the artifact to GitHub Pages (push to main only)
+#
+# Why single-threaded: GitHub Pages cannot set the Cross-Origin-Opener-Policy
+# and Cross-Origin-Embedder-Policy headers Godot 4's threaded Web export
+# requires for SharedArrayBuffer. See docs/web-build.md.
+#
+# Why barichello/godot-ci:4.6.3: this image bundles the matching Godot 4.6.3
+# binary AND the export templates at /root/.local/share/godot/, saving the
+# ~400 MB template download per run.
+
+name: Web build + deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.6.3
+    steps:
+      - uses: actions/checkout@v4
+
+      # The container lacks libfontconfig (Godot needs it for text rendering
+      # even in --headless), and the GdUnit4 CLI script uses class_name'd types
+      # which require Godot's import cache to exist — see pitfall §12.11.
+      - name: Install runtime deps + prime class_name cache
+        run: |
+          apt-get update && apt-get install -y --no-install-recommends libfontconfig1
+          godot --headless --import --path . || true
+
+      - name: Run gdUnit4 suite (headless)
+        run: GODOT_BIN=godot ./runtests.sh
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.6.3
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install runtime deps
+        run: |
+          apt-get update && apt-get install -y --no-install-recommends libfontconfig1
+
+      # The image ships templates at /root/.local/share/godot/. Godot 4.6 looks
+      # for them at ~/.local/share/godot/ (HOME-relative). Copy into place.
+      - name: Install Web export templates
+        run: |
+          mkdir -p ~/.local/share/godot/export_templates/4.6.3.stable
+          cp -r /root/.local/share/godot/export_templates/4.6.3.stable/. \
+                ~/.local/share/godot/export_templates/4.6.3.stable/
+
+      - name: Prime class_name cache
+        run: godot --headless --import --path . || true
+
+      - name: Build Web export
+        run: GODOT_BIN=godot ./tools/web/build.sh
+
+      - name: Upload Pages artifact
+        if: github.event_name == 'push'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
+
+  deploy:
+    if: github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
