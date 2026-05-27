@@ -4,7 +4,7 @@ A Godot **Defender** clone, ported from the Monkey 2 `stargate` sample to **Godo
 
 Two behaviours look like bugs but are intentionally Defender-correct — guardrail comments at the code sites explain them, so don't "fix" them: the ship/lazer fly **through mountains** (terrain is scenery; see `main/Main.gd::_install_collision_matrix`), and the HUD shows **`LIVES 2`** at start while the player actually gets 3 ships (see the decrement in `world/WaveManager.gd::restart_game`).
 
-**Project state.** Verbatim port + polish passes. See [`docs/project-state.md`](docs/project-state.md) for the current capability inventory and [`CHANGELOG.md`](CHANGELOG.md) for the dated history. **5 test tiers, fully headless, full suite ~50 s** (test counts deliberately omitted — they're brittle; check `runtests.sh` output for the live number).
+**Project state.** Verbatim-first port + polish passes, now biasing toward Defender fidelity. See [`docs/project-state.md`](docs/project-state.md) for the current capability inventory and [`CHANGELOG.md`](CHANGELOG.md) for the dated history. **5 test tiers, fully headless, full suite ~1 min** (exact counts and timings deliberately omitted — they're brittle; check `runtests.sh` output for the live numbers).
 
 ## Working conventions
 
@@ -81,7 +81,7 @@ Each is in source-out-of-scope but enabled here. If a re-doer wants verbatim onl
 - **Framework:** GdUnit4 v6.1.3, vendored under `addons/gdUnit4/`.
 - **CLI runner:** `./runtests.sh [path...]` at the project root. Defaults to **headless** mode (no window, no macOS focus theft):
   ```bash
-  ./runtests.sh                                        # everything (headless, ~13s)
+  ./runtests.sh                                        # everything (headless, ~1 min)
   ./runtests.sh tests/unit                             # just unit tests
   ./runtests.sh tests/playtest                         # the SceneRunner-driven tier
   ./runtests.sh tests/integration/test_lander_fsm.gd   # one file
@@ -118,7 +118,7 @@ Godot opens windowed for ~30 s (headless captures are blank — DummyTexture lim
    |---|---|---|
    | Unit | `tests/unit/` | Pure logic — math, FSM transitions, scoring |
    | Integration | `tests/integration/` | Actor behavior — input simulation, FSM with scene tree |
-   | Camera/rendering | `tests/integration/test_camera*.gd` / `test_render_*.gd` | Visual contracts — "given world state, where does the player anchor on screen", "what world rect is visible" |
+   | Camera/rendering | `tests/integration/test_camera.gd` + coordinate contracts in `tests/unit/test_minimap.gd` / `test_sprites.gd` | Visual contracts — player anchor, visible world rect, scanner-blip mapping, atlas-frame selection. Actual pixel output isn't headless-testable; verified via playtest screenshots + the manual visual gate. |
    | **Playtest** | `tests/playtest/` | Full-scene end-to-end via GdUnit4 `GdUnitSceneRunner` — loads `Main.tscn`, simulates input + frames, asserts on dialog state, wave transitions, cross-actor wiring. See `docs/playtest-guide.md`. |
    | Smoke | (informal) | `godot --headless --quit-after N` proves no crash |
 

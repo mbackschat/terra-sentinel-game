@@ -16,7 +16,7 @@
   <em>No install. Click the canvas once to start audio, then press <b>Space</b>. High scores persist in your browser. Works in Chrome and Firefox.</em>
 </p>
 
-![status](https://img.shields.io/badge/status-feature--complete-brightgreen) ![tests](https://img.shields.io/badge/tests-255%20%2F%20255-brightgreen) ![engine](https://img.shields.io/badge/Godot-4.6%2B-478cbf) ![license](https://img.shields.io/badge/license-MIT-blue) [![Play in browser](https://img.shields.io/badge/play-in%20browser-blueviolet)](https://mbackschat.github.io/terra-sentinel-game/)
+![status](https://img.shields.io/badge/status-feature--complete-brightgreen) ![tests](https://img.shields.io/badge/tests-passing-brightgreen) ![engine](https://img.shields.io/badge/Godot-4.6%2B-478cbf) ![license](https://img.shields.io/badge/license-MIT-blue) [![Play in browser](https://img.shields.io/badge/play-in%20browser-blueviolet)](https://mbackschat.github.io/terra-sentinel-game/)
 
 [![Terra Sentinel gameplay — defend the humanoids](docs/demo/gameplay.gif)](https://mbackschat.github.io/terra-sentinel-game/)
 
@@ -79,7 +79,7 @@ A focused iteration brought the port to full Williams *Defender* (1980) parity b
 
 ### Engineering
 
-- **Five test tiers** — unit, integration, camera/rendering, full-scene playtest, informal smoke — all green in ~33 s headless.
+- **Five test tiers** — unit, integration, camera/rendering, full-scene playtest, informal smoke — all green, fully headless (~1 min).
 - **Documented test infrastructure** — `docs/playtest-guide.md` covers the GdUnit4 SceneRunner gotchas (async `simulate_frames`, headless Input pollution, `_process` timing) that bit during development.
 - **Migration journal** — `docs/vendor/monkey2-to-godot4-migration.md` is a 1,800-line cheat sheet with corrections inline. A re-doer following it from scratch lands at the same feature set.
 
@@ -110,7 +110,7 @@ To rebuild the web version yourself: `./tools/web/build.sh` (requires Godot 4.6.
 ### Run the test suite
 
 ```bash
-./runtests.sh                                       # everything (headless, ~33s)
+./runtests.sh                                       # everything (headless, ~1 min)
 ./runtests.sh tests/unit                            # just unit tests
 ./runtests.sh tests/playtest/playtest_lander_fsm.gd # single file
 ./runtests.sh --windowed tests/playtest             # windowed mode (needed for screenshots)

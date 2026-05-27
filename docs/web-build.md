@@ -66,7 +66,7 @@ We deliberately don't simulate a click in the smoke. The pre-gesture screenshot 
 | Failure class | Why not caught | Where it's caught |
 |---|---|---|
 | Audio doesn't actually play | Browser autoplay policy gates AudioContext on a user gesture; the smoke is pre-gesture. | Manual browser test. |
-| Gameplay logic regressions | No Space press, no game session in the smoke. | `runtests.sh` (the 255-test suite) — runs as a separate CI job. |
+| Gameplay logic regressions | No Space press, no game session in the smoke. | `runtests.sh` (the full gdUnit4 suite) — runs as a separate CI job. |
 | `user://highscores.cfg` persistence | Needs two browser sessions and a play-to-death cycle. | Manual browser test. |
 | Visual correctness of post-input state | Same — would require scripted input. | Manual browser test. |
 

@@ -35,7 +35,7 @@ GdUnit4 unit tests on plain GDScript classes. Fast (<1 s for the whole suite). T
 - **Wave/difficulty derivations:** `next_attack_wave()` outputs for wave 1, 3, 5, 20 — `difficulty = sqrt(min((wave-1)/20, 1))`, `active_landers = clamp(wave*5+15, 0, 30)`, etc.
 - **Frag noise table:** size 4096, all values in `[1.0, 1.5]`.
 
-Pattern per test: write the test referencing the exact constants/formulas from the Monkey 2 source (which I've now read directly), see it fail (red), implement the helper, see it pass (green).
+Pattern per test: write the test referencing the exact constants/formulas from the Monkey 2 source (read directly from the vendored copy), see it fail (red), implement the helper, see it pass (green).
 
 ### Tier 2 — Actor Behavior (TDD via GdUnit4 SceneRunner)
 
@@ -58,7 +58,7 @@ Pattern per test: instantiate the actor in a fresh scene tree, set up dependenci
 
 - **Smoke tests:** scene loads, all 18 actor scenes instantiate without errors, an empty game tick doesn't throw.
 - **Wave-progression integration:** run `WaveManager` forward N seconds with no input, assert that `LandersToWarp` decreases and `ActiveLanders` rises in batches of 5.
-- **Manual play verification:** I cannot run the original Monkey 2 build (the engine isn't installed) — instead I'll verify the Godot port by running `godot --headless --import` for build correctness, then opening the editor for manual play sessions at milestones 8 (lander loop works) and 13 (UI complete). User-driven manual playtests are the final acceptance step.
+- **Manual play verification:** the original Monkey 2 build can't be run here (the engine isn't installed) — instead the Godot port is verified by running `godot --headless --import` for build correctness, then opening the editor for manual play sessions at milestones 8 (lander loop works) and 13 (UI complete). User-driven manual playtests are the final acceptance step.
 
 ### Why GdUnit4 specifically
 
@@ -317,7 +317,7 @@ The bulk of the work is **new file creation** in the existing empty project. Con
 - **World+UI** (≈8 files): Planet, WaveManager, Minimap, TitleScreen, HUD, DialogOverlay, Main scene + script.
 - **Tests** (≈15 files): one test script per actor + the four unit-test files.
 
-Reusable pieces from the migration doc that I'll lift verbatim:
+Reusable pieces from the migration doc, lifted verbatim:
 
 - `Actor` base class — *(MG §5.1)* lines 871–979.
 - `ActorRegistry` autoload — *(MG §5.2)* lines 983–1022.
@@ -388,15 +388,15 @@ The user opened the build after Steps 0–7 and found three visual/UX bugs that 
 2. Camera2D as a Player child followed in both axes, gluing the ship to the viewport center and yanking the world up/down on pitch input.
 3. `LeftAlt` reverse-binding was unreliable on macOS (Option key intercept, location=1 strictness).
 
-These slipped through because **the test pyramid only covered logic and state machines, not visual contracts.** TDD on a game port has the same trap as TDD on a UI: green unit tests are necessary, not sufficient. Four corrections going forward:
+These slipped through because **the test pyramid only covered logic and state machines, not visual contracts.** TDD on a game port has the same trap as TDD on a UI: green unit tests are necessary, not sufficient. Four corrections:
 
 ### 1. Manual playtest is a hard gate between visible steps
 
-The plan already had two "Milestone — Manual play verify" tasks. I treated them as advisory and plowed through. They are now **hard gates**: a step that touches camera/rendering/scrolling/UI/input is **not done** until the user has run the editor and confirmed the visual behavior. Before moving to the next step I will name what the user should look for. Documented as memory `feedback-tdd-visual-gate`.
+The plan had two "Milestone — Manual play verify" tasks that were treated as advisory and skipped. They are now **hard gates**: a step that touches camera/rendering/scrolling/UI/input is **not done** until the user has run the editor and confirmed the visual behaviour, and the prior step names what to look for. Captured in `CLAUDE.md`'s TDD principles.
 
 ### 2. New "camera/rendering" test tier
 
-The original plan listed three tiers (unit, integration, smoke). Adding a fourth: **camera/rendering tests** in `tests/integration/test_camera*.gd` and `test_render_*.gd`. These assert visual contracts:
+The original plan listed three tiers (unit, integration, smoke). Adding a fourth: **camera/rendering tests** in `tests/integration/test_camera.gd` (plus coordinate-contract assertions in `tests/unit/test_minimap.gd` / `test_sprites.gd`). These assert visual contracts:
 
 - "When player is at world x=1840 with render_x=144, the camera centers at world x=2176 (player.x - render_x + VIEW_WIDTH/2)."
 - "When player.position.y changes, camera.global_position.y stays at VIEW_HEIGHT/2."
@@ -407,7 +407,7 @@ These get the same red-green treatment as logic tests. **First test of each subs
 
 ### 3. Cross-reference the source whenever the migration doc suggests a shortcut
 
-The migration doc §6 said "use a Camera2D and let it follow the player." Taken literally, that's the bug above — the doc oversimplified because the source's screen-space rendering model doesn't translate to a child-Camera2D. The doc has now been corrected (§6 + §7.1) with prominent callouts dated 2026-05-25. Going forward: **whenever the doc says "use X," I re-open the corresponding `.monkey2` file to confirm the source behavior, and if there's a discrepancy I write a test that pins the source behavior.** Likely future trouble spots:
+The migration doc §6 said "use a Camera2D and let it follow the player." Taken literally, that's the bug above — the doc oversimplified because the source's screen-space rendering model doesn't translate to a child-Camera2D. The doc has now been corrected (§6 + §7.1) with prominent callouts dated 2026-05-25. The rule: **whenever the doc says "use X," re-open the corresponding `.monkey2` file to confirm the source behaviour; if there's a discrepancy, write a test that pins the source behaviour.** Likely future trouble spots:
 
 - Collision: doc recommends Area2D + collision_layer/mask; source uses manual AABB. The current build uses manual AABB (per `Main._collide_actors`) and works fine. If we switch to Area2D for Step 9+, write tests asserting that the collision matrix from source InitX functions is preserved.
 - Animation: doc recommends AnimatedSprite2D + SpriteFrames; source uses indexed-into-array `anim:Image[]`. Sprite step (currently deferred — using debug rectangles) will need both approaches verified.

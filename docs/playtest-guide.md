@@ -219,7 +219,7 @@ All three were real source-fidelity issues. The first two were behaviorally wron
 | `playtest_title_layout.gd` | Polish (High-scores) | INFO phase fits within Control rect; HIGH_SCORES phase (with max-width scores) fits within Control rect; attract-mode cycles after PHASE_DURATION_SEC; doesn't cycle when scores empty; returning to title resets to INFO. |
 | `playtest_lazer_wrap_seam.gd` | Bug fix | Lazer beam stays in the camera's visible rect when `scroll_x + VIEW_X + render_x0 > PLANET_WIDTH` (wrap-prone scenario triggered by direction reversal); beam geometry independent of `GameState.scroll_x`; direction reversal mid-flight doesn't lose the beam. Regression pin for the wrap-seam fix. |
 
-That's **41 test cases** across **13 playtest files**, covering Steps 8-12 + polish-pass items (pause, high-score title cycling) + the lazer wrap-seam regression.
+That's the full playtest tier (every `tests/playtest/*.gd` file), covering Steps 8-12 + polish-pass items (pause, high-score title cycling) + the lazer wrap-seam regression.
 
 ## Adding a new playtest
 
@@ -234,7 +234,7 @@ If a playtest exposes a real bug: **fix the bug first, then add the playtest as 
 
 ## CI / local workflow recommendation
 
-- **Pre-commit**: `./runtests.sh` (everything, headless, no focus theft, ~30s).
+- **Pre-commit**: `./runtests.sh` (everything, headless, no focus theft, ~1 min).
 - **Manual visual review**: `./runtests.sh --windowed tests/playtest` to capture screenshots; browse `~/Library/Application Support/Godot/app_userdata/Terra Sentinel/playtest_screenshots/`. Do this once per visible step before claiming it done.
 - **CI**: same as pre-commit. Headless is the default. No display required.
 

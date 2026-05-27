@@ -19,7 +19,7 @@ Snapshot of capabilities shipped today. For when each feature landed and the *wh
 
 ## Engineering
 
-- **Five test tiers** — unit / integration / camera-rendering / playtest / informal smoke — fully headless, full suite ≈ 50 s on Apple M1. See [`playtest-guide.md`](playtest-guide.md) and [`game-analysis.md`](game-analysis.md) §29.
+- **Five test tiers** — unit / integration / camera-rendering / playtest / informal smoke — fully headless, full suite ≈ 1 min on Apple M1. See [`playtest-guide.md`](playtest-guide.md) and [`game-analysis.md`](game-analysis.md) §29.
 - **Web build pipeline** — single-threaded Godot export, local + CI test via puppeteer-core (headless Chrome waits for the `Godot Engine v4.` console banner before screenshotting), deployed to GitHub Pages. See [`web-build.md`](web-build.md).
 - **Demo capture harness** — `tools/capture_demo/capture.sh` regenerates the README hero GIF + per-enemy stills via a scripted `Main.tscn` run with strict dirty-state detection. See [`demo-capture.md`](demo-capture.md).
 - **Manual-playtest hard gate** for any change touching camera, rendering, UI, or input — established after the Step 7 incident where four visual bugs shipped with 76/76 green tests.

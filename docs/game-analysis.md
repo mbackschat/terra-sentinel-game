@@ -984,6 +984,6 @@ The codebase is small (~2,200 lines GDScript) and explicitly *not* OOP-heavy. Th
 - **Manual AABB collision** via an asymmetric matrix on `ActorRegistry`. No `Area2D`, no per-actor `.tscn`. The collision loop is 13 lines.
 - **Camera positioning is a one-liner** off `player.position - player.render_x`; the camera is a sibling, not a child. World scrolling happens because the camera moves, not because mountains shift relative to a stationary camera.
 - **Groups, not lists** for type-keyed iteration. `actor_<type>` group names plus `tree.get_nodes_in_group` is faster to write and harder to break than a hand-rolled per-type array.
-- **Five test tiers** with the playtest tier (full-scene SceneRunner) covering most of the cross-cutting wiring bugs. The headless quirks are documented; the harness runs in ~33s on a laptop.
+- **Five test tiers** with the playtest tier (full-scene SceneRunner) covering most of the cross-cutting wiring bugs. The headless quirks are documented; the harness runs in ~1 min on a laptop.
 
 Extending the game means: drop a new file under `actors/<name>/`, set `actor_type` to a new ID in `_init`, fill `sprite_size`/`anim`, override `on_update` (and maybe `on_collide`/`on_killed`), add the ID to the registry tables in `Main`, and write a matching integration test. The five-autoload, one-base-class, one-collision-loop spine doesn't change.

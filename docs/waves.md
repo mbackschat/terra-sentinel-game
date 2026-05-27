@@ -253,7 +253,7 @@ Adding a new compute_for_wave assertion: just add a `func test_*()`. No `before_
 
 ### 6.2 `tests/integration/test_wave_manager.gd` — warp + flag logic
 
-11 tests, instantiates a real `WaveManager` + `actors_root` + (where needed) a Player. Sets a flat synthetic mountain row (`World.mountains` filled with `400.0`) so spawned Humanoids don't crash on `mountain_y`. Asserts on side effects — actor counts in `ActorRegistry` and flag values in `GameState`.
+15 tests, instantiates a real `WaveManager` + `actors_root` + (where needed) a Player. Sets a flat synthetic mountain row (`World.mountains` filled with `400.0`) so spawned Humanoids don't crash on `mountain_y`. Asserts on side effects — actor counts in `ActorRegistry` and flag values in `GameState`.
 
 Coverage groups:
 
@@ -386,7 +386,7 @@ THREAT PRIORITY (don't ignore in roughly this order)
 
 TEST FILES
   tests/unit/test_wave_progression.gd          15 cases — compute_for_wave math
-  tests/integration/test_wave_manager.gd       11 cases — warp + flag transitions
+  tests/integration/test_wave_manager.gd       15 cases — warp + flag transitions
   tests/playtest/playtest_wave_lifecycle.gd     4 cases — full Main.tscn end-to-end
 
 RUN

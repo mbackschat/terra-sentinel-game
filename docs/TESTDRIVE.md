@@ -76,11 +76,11 @@ The 70%-of-game-feel loop:
 
 ## Re-running the test suite
 
-The whole build is backed by **255 GdUnit4 tests** (red-green TDD across the verbatim port and polish passes). To run them:
+The whole build is backed by a **5-tier GdUnit4 suite** (red-green TDD across the verbatim port and polish passes). To run them:
 
 ```bash
 cd stargate-game
-./runtests.sh                  # entire suite, headless, ~33 s
+./runtests.sh                  # entire suite, headless, ~1 min
 ./runtests.sh tests/unit       # just the pure-logic tests
 ./runtests.sh tests/integration/test_lander_fsm.gd   # one file
 ./runtests.sh --windowed tests/playtest              # needed if you want screenshots
@@ -92,11 +92,11 @@ Tests live in **five tiers**:
 |---|---|---|
 | Unit | `tests/unit/` | Pure logic — math, FSM transitions, scoring |
 | Integration | `tests/integration/` | Per-actor behavior with the scene tree |
-| Camera/Rendering | `tests/integration/test_camera*.gd`, `test_render_*.gd` | Visual contracts (player anchor, visible world rect) |
+| Camera/Rendering | `tests/integration/test_camera.gd` + coordinate contracts in `tests/unit/test_minimap.gd` / `test_sprites.gd` | Visual contracts (player anchor, visible rect, blip mapping, atlas frames); pixel output verified via screenshots |
 | Playtest | `tests/playtest/` | Full-scene end-to-end via GdUnit4 `SceneRunner` — see [playtest-guide.md](playtest-guide.md) |
 | Smoke | (informal) | `godot --headless --quit-after N` — proves no crash, not visual correctness |
 
-**All five tiers green, fully headless** (no window/focus theft on macOS). Full suite in ~33 s on an Apple M1. The exact test count drifts as features land — `./runtests.sh` prints the live number.
+**All five tiers green, fully headless** (no window/focus theft on macOS). Full suite in ~1 min on an Apple M1. The exact test count drifts as features land — `./runtests.sh` prints the live number.
 
 ## Looks like a bug, but it's Defender-correct
 
